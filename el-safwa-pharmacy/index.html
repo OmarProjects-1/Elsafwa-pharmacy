@@ -316,7 +316,46 @@ a.val:hover{color:var(--gold-deep)}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Keep product categories visible on smaller screens. */
+@media (max-width:1240px) {
+  .nav-in { height:auto; min-height:var(--header-h); flex-wrap:wrap; row-gap:0; }
+  .nav-cats { display:flex; order:5; flex:0 0 100%; width:100%; justify-content:flex-start;
+    gap:8px; padding:8px 0 10px; border-top:1px solid var(--line); }
+  .nav-cats a { flex:none; border:1px solid var(--line); background:#fffdf8;
+    border-radius:999px; padding:8px 14px; font-size:.9rem; }
+  .nav-cats a.nav-all { border-color:rgba(201,164,69,.5); }
+  .nav-utils { margin-inline-start:auto; }
+}
+/* Stack search and categories below the mobile brand and actions. */
+@media (max-width:640px) {
+  .nav-in { display:grid; grid-template-columns:minmax(0,1fr) auto auto;
+    column-gap:8px; row-gap:6px; padding-top:8px; }
+  .nav-in .logo { grid-row:1; grid-column:1; min-width:0; }
+  .nav-in .nav-utils { display:contents; }
+  .nav-in #ckBtn { grid-row:1; grid-column:2; }
+  .nav-in .burger { grid-row:1; grid-column:3; }
+  .nav-in .nav-search { grid-row:2; grid-column:1 / -1; width:100%; max-width:none; }
+  .nav-in .nav-cats { grid-row:3; grid-column:1 / -1; min-width:0; }
+}
+/* Small-screen navigation and scrolling. */
+section[id] { scroll-margin-top:calc(var(--actual-header-h,var(--header-h)) + 12px); }
+@media (max-width:1240px) {
+  .nav-cats { scrollbar-width:thin; scrollbar-color:var(--gold-soft) transparent; }
+  .nav-cats::-webkit-scrollbar { display:block; height:4px; }
+  .nav-cats::-webkit-scrollbar-thumb { background:var(--gold-soft); border-radius:8px; }
+  .mobile-menu.open { max-height:calc(100vh - var(--actual-header-h,160px)); overflow-y:auto; }
+}
+@media (max-width:360px) {
+  .p-grid { grid-template-columns:1fr; }
+  .rel-grid { grid-template-columns:1fr; }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .header { position:relative; }
+  .filter-bar { top:0; }
+  section[id] { scroll-margin-top:12px; }
+}
 </style>
+<link rel="stylesheet" href="safwa-design.css">
 </head>
 <body>
 
@@ -395,7 +434,7 @@ a.val:hover{color:var(--gold-deep)}
       <a href="index.html#contact">تواصل معنا</a>
       <div class="mobile-cta">
         <a class="btn btn-wa" data-wa="مرحبًا صيدلية الصفوة 👋" href="#" target="_blank" rel="noopener noreferrer">واتساب</a>
-        <a class="btn btn-line num" style="direction:ltr" href="tel:+201033207500">01033207500</a>
+        <a class="btn btn-line num" style="direction:ltr" href="tel:+201033207500">اتصل بالصيدلية</a>
       </div>
     </nav>
   </div>
@@ -420,21 +459,19 @@ a.val:hover{color:var(--gold-deep)}
   </div>
 </div>
 
-<!-- ===== HOW TO ORDER ===== -->
-<section class="steps">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">بسيطة كده</span>
-      <h2 class="sec-title">اطلب في 3 خطوات</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step reveal"><span class="step-num" aria-hidden="true">1</span><div><h3>اختار منتجك</h3><p>تصفّح الأقسام واختار اللي يناسبك</p></div></div>
-      <div class="step reveal"><span class="step-num" aria-hidden="true">2</span><div><h3>ضيفه للسلة</h3><p>دوس "اضف الي السلة" وهيتحفظ في سلتك على طول</p></div></div>
-      <div class="step reveal"><span class="step-num" aria-hidden="true">3</span><div><h3>ابعت الطلب واتساب</h3><p>كمّل بياناتك وهتفتح لك محادثة الطلب جاهزة</p></div></div>
+<!-- ===== ORDER GUIDE ===== -->
+<section class="order-guide">
+  <div class="container order-guide-inner">
+    <h2>طريقة الطلب</h2>
+    <p>أضف المنتجات للسلة، ثم أكمل بيانات الطلب وأرسل الرسالة عبر واتساب.</p>
+    <div class="order-guide-help">
+      <span>عندك سؤال أو مش لاقي منتج؟ تواصل معانا عبر</span>
+      <a data-wa="مرحبًا صيدلية الصفوة، عندي استفسار عن منتج" href="#" target="_blank" rel="noopener noreferrer">واتساب</a>
+      <span aria-hidden="true">·</span>
+      <a href="tel:+201033207500">اتصل بالصيدلية</a>
     </div>
   </div>
 </section>
-
 <!-- ===== CTA ===== -->
 <section class="cta-band">
   <svg class="branch" style="width:280px;height:280px;top:-60px;left:2%;transform:rotate(160deg);opacity:.14" aria-hidden="true"><use href="#branch"/></svg>
@@ -446,51 +483,27 @@ a.val:hover{color:var(--gold-deep)}
     </div>
     <div class="cta-btns">
       <a class="btn btn-wa" data-wa="مرحبًا، عاوز أطلب" href="#" target="_blank" rel="noopener noreferrer">اطلب واتساب</a>
-      <a class="btn btn-ghost num" style="direction:ltr" href="tel:+201033207500">01033207500</a>
+      <a class="btn btn-ghost num" style="direction:ltr" href="tel:+201033207500">اتصل بالصيدلية</a>
     </div>
   </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
-<section class="section tint" id="contact">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">تواصل معنا</span>
-      <h2 class="sec-title">إحنا قريبين منك</h2>
+<!-- ===== Pharmacy location ===== -->
+<section class="location-section" aria-labelledby="location-title">
+  <div class="container location-layout">
+    <div class="location-info">
+      <h2 id="location-title">موقع صيدلية الصفوة</h2>
+      <p>8 شارع بلال بن رباح — المتفرع من عمار بن ياسر — النزهة، مصر الجديدة</p>
+      <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.112898%2C31.355411" target="_blank" rel="noopener noreferrer">احصل على الاتجاهات</a>
     </div>
-    <div class="contact-grid">
-      <div class="c-list">
-        <div class="c-card reveal">
-          <span class="c-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.6 0-3.1-.4-4.4-1.2L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
-          <div><h4>واتساب — للطلب والتوصيل</h4><a class="val num" data-wa="مرحبًا صيدلية الصفوة 👋" href="#" target="_blank" rel="noopener noreferrer" style="direction:ltr;text-align:right;display:inline-block">01033207500</a></div>
-        </div>
-        <div class="c-card reveal">
-          <span class="c-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5L10 8l-2 1.5a12.5 12.5 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-          <div><h4>هاتف</h4>
-            <a class="val num" style="direction:ltr;text-align:right" href="tel:+20226245601"><span class="lbl">أرضي:</span>0226245601</a>
-            <a class="val num" style="direction:ltr;text-align:right" href="tel:+201557475200"><span class="lbl">موبايل:</span>01557475200</a>
-          </div>
-        </div>
-        <div class="c-card reveal">
-          <span class="c-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <div><h4>العنوان</h4><p>8 شارع بلال بن رباح — المتفرع من عمار بن ياسر — النزهة، مصر الجديدة</p></div>
-        </div>
-        <div class="c-card reveal">
-          <span class="c-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h11v9h-11z"/><path d="M13.5 9.5h3.6l2.4 2.5v3h-6"/><circle cx="6.3" cy="17.6" r="1.8"/><circle cx="16.2" cy="17.6" r="1.8"/></svg></span>
-          <div><h4>التوصيل</h4><p>متاح لكل المناطق — التكلفة حسب المسافة، تتفق عليها مع الصيدلي على الواتساب</p></div>
-        </div>
-      </div>
-      <div class="map-wrap reveal">
-        <iframe title="موقع صيدلية الصفوة على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=%D8%A8%D9%84%D8%A7%D9%84+%D8%A8%D9%86+%D8%B1%D8%A8%D8%A7%D8%AD+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9+%D9%85%D8%B5%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&z=16&hl=ar&output=embed"></iframe>
-      </div>
-    </div>
+    <div class="location-map"><iframe width="800" height="500" style="position:absolute;inset:0;display:block;width:100%;height:100%;border:0" title="موقع صيدلية الصفوة على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3451.346464199797!2d31.355411!3d30.112898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzDCsDA2JzQ2LjQiTiAzMcKwMjEnMTkuNSJF!5e0!3m2!1sar!2seg!4v1797853392660!5m2!1sar!2seg"></iframe></div>
   </div>
 </section>
 </main>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
+<footer class="footer" id="contact">
   <svg class="branch" style="width:300px;height:300px;bottom:-80px;left:-60px;transform:rotate(14deg);opacity:.08" aria-hidden="true"><use href="#branch"/></svg>
   <div class="container">
     <div class="f-grid">
@@ -634,5 +647,6 @@ document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <div id="cartRoot"></div>
+<script src="safwa-design.js"></script>
 </body>
 </html>

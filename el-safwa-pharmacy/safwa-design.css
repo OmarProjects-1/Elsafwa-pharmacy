@@ -1,0 +1,117 @@
+.home-delivery { padding:18px 0; background:var(--cream2); border-block:1px solid var(--line); color:var(--g900); text-align:center; }
+.home-delivery b { font-family:var(--ff-h); }
+/* Catalog and product details */
+.p-card, .rel-card { box-shadow:0 5px 16px rgba(11,47,39,.06); border-color:var(--line); }
+.p-card:hover, .rel-card:hover { box-shadow:0 10px 24px rgba(11,47,39,.11); }
+.p-body, .rel-body { gap:4px; }
+.p-name { margin:3px 0 8px; }
+.pd-actions #ckBigAdd { order:-1; background:var(--g700); color:white; box-shadow:0 8px 20px rgba(20,80,63,.2); }
+.pd-actions #ckBigAdd:hover { background:var(--g900); }
+.pd-actions .btn { min-height:46px; }
+
+/* Footer sections */
+.footer-toggle { display:none; }
+@media(max-width:560px) {
+  .footer .f-col-cats { display:block; }
+  .footer-ready .f-grid { gap:14px; }
+  .footer-ready .f-brand { margin-bottom:12px; }
+  .footer-ready .f-col { border-top:1px solid rgba(250,247,240,.15); }
+  .footer-ready .footer-title { display:none; }
+  .footer-ready .footer-toggle { display:flex; width:100%; align-items:center; justify-content:space-between; background:none; border:0; color:#fff; font:inherit; text-align:start; padding:10px 0; cursor:pointer; }
+  .footer-ready .footer-toggle::after { content:'+'; color:var(--gold-soft); font-size:1.25rem; }
+  .footer-ready .f-col.expanded .footer-toggle::after { content:'−'; }
+  .footer-ready .f-col:not(.expanded) ul { display:none; }
+  .footer-ready .f-col h4 { margin:0; padding:0; }
+  .footer-ready .f-col h4::after { display:none; }
+  .footer-ready .f-col ul { padding:8px 0 14px; }
+}
+
+/* Mobile product photo sizing */
+@media (max-width:560px) {
+  .p-card .p-art, .rel-card .rel-art {
+    height:clamp(140px, 40vw, 180px);
+  }
+  .p-card .p-art img, .rel-card .rel-art img {
+    width:100%; height:100%; max-width:100%; max-height:100%;
+    object-fit:contain; transform:none;
+  }
+  .p-card .p-art::after, .rel-card .rel-art::after {
+    bottom:8px; opacity:.65;
+  }
+}
+@media (max-width:360px) {
+  .p-card .p-art, .rel-card .rel-art { height:200px; }
+}
+/* Hide duplicate mobile hero button */
+@media (max-width:640px) { .hero .hero-cta { display:none; } }
+
+.order-guide { padding:30px 0; }
+.order-guide-inner { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 22px; background:#fffdf8; border:1px solid var(--line); border-radius:16px; }
+.order-guide h2 { color:var(--g900); font-family:var(--ff-h); font-size:1.2rem; }
+.order-guide p { color:var(--muted); flex:1 1 220px; }
+@media(max-width:560px) {
+  .order-guide { padding:20px 0; }
+  .order-guide-inner { align-items:flex-start; gap:8px; padding:15px; }
+}
+.order-guide-help { flex:1 1 100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:12px; color:var(--muted); font-size:.9rem; }
+.order-guide-help a { color:var(--g700); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+/* Mobile homepage banner */
+@media(max-width:640px) {
+  .hero { padding:12px 0 20px; }
+  .hero > .container { width:100%; }
+  .hero .ad-carousel { aspect-ratio:2.2 / 1; border-radius:0; }
+  .hero .ad-slide img { object-fit:cover; object-position:center; }
+}
+.footer#contact { scroll-margin-top:var(--actual-header-h,var(--header-h)); }
+/* Pharmacy location */
+.location-section { padding:36px 0 48px; }
+.location-layout { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); align-items:center; gap:24px; }
+.location-info { padding:18px 0; }
+.location-info h2 { font-family:var(--ff-h); color:var(--g900); font-size:clamp(1.5rem,3vw,2rem); }
+.location-info p { color:var(--muted); line-height:1.9; margin:8px 0 18px; }
+
+
+@media(max-width:760px) {
+  .location-section { padding:20px 0 28px; }
+  .location-layout { grid-template-columns:1fr; gap:12px; }
+  .location-info { padding:0; }
+
+}
+/* Full-width location map */
+.location-layout { max-width:1120px; grid-template-columns:minmax(0,1fr); gap:16px; }
+.location-info { display:flex; align-items:center; justify-content:space-between; gap:10px 18px; flex-wrap:wrap; padding:0; }
+.location-info p { flex:1 1 260px; margin:0; }
+
+@media(max-width:760px) {
+  .location-layout { gap:12px; }
+  .location-info { display:block; }
+  .location-info p { margin:4px 0 10px; }
+
+}
+/* Map frame sizing */
+
+
+/* Map dimensions */
+.location-map {
+  position:relative;
+  display:block;
+  width:100%;
+  min-width:0;
+  height:clamp(420px, 42vw, 540px);
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--cream2);
+}
+.location-map iframe {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  border:0;
+}
+@media(max-width:760px) {
+  .location-map { height:clamp(300px, 85vw, 420px); border-radius:14px; }
+}

@@ -26,27 +26,27 @@ const CATMAP = Object.fromEntries(CATS.map(c => [c.id, c]));
    عند إضافة منتج جديد: انسخ بلوك وأضفه هنا (img بمسار الصورة الحقيقية)
 */
 const PRODUCTS = [
-  {cat:'skin',     name:'ذا أورديناري هيالورونيك أسيد 2% + بي 5', brand:'The Ordinary', art:'drops',  img:'images/products/the ordinary Hyaluronic Acid 2% + B5 (with Ceramides).webp', price:520, old:null, desc:'سيروم مرطب مكثف بحمض الهيالورونيك متعدد الأوزان الجزيئية والسيراميد لترطيب عميق وطويل الأمد.'},
-  {cat:'skin',     name:'ذا أورديناري نياسينامايد 10% + زنك 1%',  brand:'The Ordinary', art:'drops',  img:'images/products/the ordinary niacinamide + zinc.webp', price:480, old:null, desc:'سيروم مركز لتقليل ظهور المسام الواسعة وحب الشباب وتنظيم إفراز الدهون وتوحيد لون البشرة.'},
-  {cat:'skin',     name:'ذا أورديناري ساليسيليك أسيد 2%',         brand:'The Ordinary', art:'drops',  img:'images/products/the ordinary Salicylic Acid 2% Solution.webp', price:420, old:null, desc:'محلول تقشير لطيف بحمض الساليسيليك 2% لتنظيف المسام بعمق وتقليل الرؤوس السوداء.'},
-  {cat:'skin',     name:'ستارفيل غسول جل للبشرة الدهنية والمعرضة للحبوب | 100 مل', brand:'Starville', art:'pump', img:'images/products/starville-acne-prone-skin-facial-cleanser-100ml-fcq8-01703061854.webp', price:95,  old:null, desc:'غسول جل يومي للبشرة الدهنية والمعرضة للحبوب — ينظف بعمق دون جفاف.'},
-  {cat:'skin',     name:'غسول ستارفيل للحبوب | 200 مل',           brand:'Starville',    art:'pump',   img:'images/products/star-ville-facial-cleanser-01674476919.webp', price:140, old:null, desc:'غسول رغوي للبشرة الدهنية والمختلطة — يتحكم بالزيوت ويمنع انسداد المسام.'},
-  {cat:'skin',     name:'ستارفيل غسول جل للبشرة الدهنية والمعرضة للحبوب | 400 مل', brand:'Starville', art:'pump', img:'images/products/starville-acne-prone-skin-facial-cleanser-gel-400ml-ejeh-01703074220.webp', price:225, old:null, desc:'غسول جل بحجم عائلي للبشرة الدهنية والمعرضة للحبوب — تنظيف عميق وترطيب متوازن.'},
-  {cat:'skin',     name:'Capixy Lashes Treatment Serum 10ml',     brand:'Capixy',       art:'bottle', img:'images/products/Capixy Lashes Treatment Serum 10ml.webp', price:550, old:null, desc:'سيروم Capixy للعناية بالرموش بحجم 10 مل.'},
-  {cat:'hair',     name:'Capixy Anti-Dandruff Hair Conditioner 250ml', brand:'Capixy',  art:'bottle', img:'images/products/Capixy Anti-Dandruff Hair conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy مضاد للقشرة بحجم 250 مل للعناية بالشعر.'},
-  {cat:'hair',     name:'Capixy Anti-Dandruff Hair Shampoo 250ml',     brand:'Capixy',  art:'pump',   img:'images/products/Capixy Anti-Dandruff Hair Shampoo 250ml.webp', price:320, old:null, desc:'شامبو Capixy مضاد للقشرة بحجم 250 مل للعناية بالشعر وفروة الرأس.'},
-  {cat:'hair',     name:'Capixy Advance Repair Conditioner 250ml',     brand:'Capixy',  art:'bottle', img:'images/products/Capixy Advance Repair Conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy Advanced Repair بحجم 250 مل للعناية بالشعر.'},
-  {cat:'hair',     name:'Capixy Advance Repair Shampoo 250ml',         brand:'Capixy',  art:'pump',   img:'images/products/Capixy Advance Repair Shampoo 250ml.webp', price:320, old:null, desc:'شامبو Capixy Advanced Repair بحجم 250 مل للعناية بالشعر.'},
-  {cat:'hair',     name:'Capixy Anti-Dandruff Serum Spray 120ml',      brand:'Capixy',  art:'bottle', img:'images/products/Capixy Anti-Dandruff Serum Spray 120ml.webp', price:375, old:null, desc:'بخاخ سيروم Capixy مضاد للقشرة بحجم 120 مل.'},
-  {cat:'hair',     name:'Capixy Intense Dry Foam 120ml',               brand:'Capixy',  art:'bottle', img:'images/products/Capixy Intense Dry Foam 120ml.webp', price:575, old:null, desc:'Capixy Intense Dry Foam بحجم 120 مل للعناية بالشعر.'},
-  {cat:'hair',     name:'Capixy Hair Serum 120ml',                     brand:'Capixy',  art:'drops',  img:'images/products/Capixy Hair Serum 120ml.webp', price:475, old:null, desc:'سيروم Capixy للشعر بحجم 120 مل للعناية اليومية.'},
-  {cat:'hair',     name:'Capixy Hydrating Conditioner 250ml',          brand:'Capixy',  art:'bottle', img:'images/products/Capixy Hair Hydrating Conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy المرطب للشعر بحجم 250 مل.'},
-  {cat:'hair',     name:'Capixy Hair Mask 250ml',                      brand:'Capixy',  art:'jar',    img:'images/products/Capixy Hair Mask 250ml.webp', price:450, old:null, desc:'ماسك Capixy للشعر بحجم 250 مل للعناية المكثفة.'},
-  {cat:'hair',     name:'Capixy Hair Tonic Spray 250ml',               brand:'Capixy',  art:'bottle', img:'images/products/Capixy Tonic Spray 250ml.webp', price:420, old:null, desc:'بخاخ تونك Capixy للشعر بحجم 250 مل.'},
-  {cat:'hair',     name:'Capixy Intense Tonic Spray 125ml',            brand:'Capixy',  art:'bottle', img:'images/products/Capixy Intense Tonic Spray 125ml.webp', price:700, old:null, desc:'بخاخ Capixy Intense Tonic بحجم 125 مل للعناية بالشعر.'},
-  {cat:'hair',     name:'Capixy Anti-Hair Loss Cream 120ml',           brand:'Capixy',  art:'tube',   img:'images/products/Capixy Cream 120ml.webp', price:320, old:null, desc:'كريم Capixy لمقاومة تساقط الشعر بحجم 120 مل.'},
-  {cat:'hair',     name:'Capixy Anti-Hair Loss Vials 70ml',            brand:'Capixy',  art:'bottle', img:'images/products/Capixy Anti Hair Loss Vials 70ml.webp', price:995, old:null, desc:'أمبولات Capixy لمقاومة تساقط الشعر بحجم 70 مل.'},
-  {cat:'body',     name:'ديرم أكتيف سويت كونترول إنتينس ديودرانت',     brand:'Dermactive', art:'bottle', img:'images/products/INTENSE-800x1152.png', price:169, old:null, desc:'مزيل عرق قوي للتحكم في التعرق الشديد — حماية تدوم طويلاً برائحة منعشة.'}
+  {cat:'skin',     name:'ذا أورديناري هيالورونيك أسيد 2% + بي 5', brand:'The Ordinary', art:'drops',  img:'images/transparent/the ordinary Hyaluronic Acid 2% + B5 (with Ceramides).webp', price:520, old:null, desc:'سيروم مرطب مكثف بحمض الهيالورونيك متعدد الأوزان الجزيئية والسيراميد لترطيب عميق وطويل الأمد.'},
+  {cat:'skin',     name:'ذا أورديناري نياسينامايد 10% + زنك 1%',  brand:'The Ordinary', art:'drops',  img:'images/transparent/the ordinary niacinamide + zinc.webp', price:480, old:null, desc:'سيروم مركز لتقليل ظهور المسام الواسعة وحب الشباب وتنظيم إفراز الدهون وتوحيد لون البشرة.'},
+  {cat:'skin',     name:'ذا أورديناري ساليسيليك أسيد 2%',         brand:'The Ordinary', art:'drops',  img:'images/transparent/the ordinary Salicylic Acid 2% Solution.webp', price:420, old:null, desc:'محلول تقشير لطيف بحمض الساليسيليك 2% لتنظيف المسام بعمق وتقليل الرؤوس السوداء.'},
+  {cat:'skin',     name:'ستارفيل غسول جل للبشرة الدهنية والمعرضة للحبوب | 100 مل', brand:'Starville', art:'pump', img:'images/transparent/starville-acne-prone-skin-facial-cleanser-100ml-fcq8-01703061854.webp', price:95,  old:null, desc:'غسول جل يومي للبشرة الدهنية والمعرضة للحبوب — ينظف بعمق دون جفاف.'},
+  {cat:'skin',     name:'غسول ستارفيل للحبوب | 200 مل',           brand:'Starville',    art:'pump',   img:'images/transparent/star-ville-facial-cleanser-01674476919.webp', price:140, old:null, desc:'غسول رغوي للبشرة الدهنية والمختلطة — يتحكم بالزيوت ويمنع انسداد المسام.'},
+  {cat:'skin',     name:'ستارفيل غسول جل للبشرة الدهنية والمعرضة للحبوب | 400 مل', brand:'Starville', art:'pump', img:'images/transparent/starville-acne-prone-skin-facial-cleanser-gel-400ml-ejeh-01703074220.webp', price:225, old:null, desc:'غسول جل بحجم عائلي للبشرة الدهنية والمعرضة للحبوب — تنظيف عميق وترطيب متوازن.'},
+  {cat:'skin',     name:'Capixy Lashes Treatment Serum 10ml',     brand:'Capixy',       art:'bottle', img:'images/transparent/Capixy Lashes Treatment Serum 10ml.webp', price:550, old:null, desc:'سيروم Capixy للعناية بالرموش بحجم 10 مل.'},
+  {cat:'hair',     name:'Capixy Anti-Dandruff Hair Conditioner 250ml', brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Anti-Dandruff Hair conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy مضاد للقشرة بحجم 250 مل للعناية بالشعر.'},
+  {cat:'hair',     name:'Capixy Anti-Dandruff Hair Shampoo 250ml',     brand:'Capixy',  art:'pump',   img:'images/transparent/Capixy Anti-Dandruff Hair Shampoo 250ml.webp', price:320, old:null, desc:'شامبو Capixy مضاد للقشرة بحجم 250 مل للعناية بالشعر وفروة الرأس.'},
+  {cat:'hair',     name:'Capixy Advance Repair Conditioner 250ml',     brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Advance Repair Conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy Advanced Repair بحجم 250 مل للعناية بالشعر.'},
+  {cat:'hair',     name:'Capixy Advance Repair Shampoo 250ml',         brand:'Capixy',  art:'pump',   img:'images/transparent/Capixy Advance Repair Shampoo 250ml.webp', price:320, old:null, desc:'شامبو Capixy Advanced Repair بحجم 250 مل للعناية بالشعر.'},
+  {cat:'hair',     name:'Capixy Anti-Dandruff Serum Spray 120ml',      brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Anti-Dandruff Serum Spray 120ml.webp', price:375, old:null, desc:'بخاخ سيروم Capixy مضاد للقشرة بحجم 120 مل.'},
+  {cat:'hair',     name:'Capixy Intense Dry Foam 120ml',               brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Intense Dry Foam 120ml.webp', price:575, old:null, desc:'Capixy Intense Dry Foam بحجم 120 مل للعناية بالشعر.'},
+  {cat:'hair',     name:'Capixy Hair Serum 120ml',                     brand:'Capixy',  art:'drops',  img:'images/transparent/Capixy Hair Serum 120ml.webp', price:475, old:null, desc:'سيروم Capixy للشعر بحجم 120 مل للعناية اليومية.'},
+  {cat:'hair',     name:'Capixy Hydrating Conditioner 250ml',          brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Hair Hydrating Conditioner 250ml.webp', price:350, old:null, desc:'بلسم Capixy المرطب للشعر بحجم 250 مل.'},
+  {cat:'hair',     name:'Capixy Hair Mask 250ml',                      brand:'Capixy',  art:'jar',    img:'images/transparent/Capixy Hair Mask 250ml.webp', price:450, old:null, desc:'ماسك Capixy للشعر بحجم 250 مل للعناية المكثفة.'},
+  {cat:'hair',     name:'Capixy Hair Tonic Spray 250ml',               brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Tonic Spray 250ml.webp', price:420, old:null, desc:'بخاخ تونك Capixy للشعر بحجم 250 مل.'},
+  {cat:'hair',     name:'Capixy Intense Tonic Spray 125ml',            brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Intense Tonic Spray 125ml.webp', price:700, old:null, desc:'بخاخ Capixy Intense Tonic بحجم 125 مل للعناية بالشعر.'},
+  {cat:'hair',     name:'Capixy Anti-Hair Loss Cream 120ml',           brand:'Capixy',  art:'tube',   img:'images/transparent/Capixy Cream 120ml.webp', price:320, old:null, desc:'كريم Capixy لمقاومة تساقط الشعر بحجم 120 مل.'},
+  {cat:'hair',     name:'Capixy Anti-Hair Loss Vials 70ml',            brand:'Capixy',  art:'bottle', img:'images/transparent/Capixy Anti Hair Loss Vials 70ml.webp', price:995, old:null, desc:'أمبولات Capixy لمقاومة تساقط الشعر بحجم 70 مل.'},
+  {cat:'body',     name:'ديرم أكتيف سويت كونترول إنتينس ديودرانت',     brand:'Dermactive', art:'bottle', img:'images/transparent/INTENSE-800x1152.webp', price:169, old:null, desc:'مزيل عرق قوي للتحكم في التعرق الشديد — حماية تدوم طويلاً برائحة منعشة.'}
 ];
 
 /* معرفات ثابتة للروابط (لا تعدّل هذا السطر) */
@@ -57,6 +57,19 @@ const normAr = s => (s||'').toLowerCase()
   .replace(/[\u064B-\u0652\u0640\u0670]/g,'')
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 
+/* Alternate spellings for catalog search. */
+const SEARCH_BRANDS = {
+  'The Ordinary':'ذا اورديناري اوردينري اورديناري',
+  'Capixy':'كابيكسى كابيكسي كابيكسى كابيكسي',
+  'Starville':'ستارفيل ستار فيل',
+  'Dermactive':'ديرم اكتيف ديرمأكتيف'
+};
+const SEARCH_CATS = {
+  meds:'medicine medicines medication drugs',
+  skin:'skin skincare face', hair:'hair haircare',
+  body:'body bodycare', baby:'baby mother childcare',
+  vitamins:'vitamins supplements'
+};
 /* رسّام الموك-أب (يُستخدم الآن كشبكة أمان لأي صورة تفشل في التحميل) */
 const GOLD='#c9a445', LABEL='#fffdf6';
 function productArt(p){
