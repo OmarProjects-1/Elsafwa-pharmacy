@@ -236,8 +236,9 @@ section[id], .footer#contact { scroll-margin-top:12px; }
 .suggestion-option span { color:var(--muted); font-size:.8rem; }
 .suggestion-option:hover, .suggestion-option[aria-selected="true"] { background:var(--cream2); }
 
-/* The shorter order guide is shown on small screens only. */
+/* The compact order guide is shown on small screens only. */
 .order-guide-mobile-copy { display:none; }
+.mobile-order-guide { display:none; }
 
 @media (max-width:768px) {
   .hero { padding:24px 0; }
@@ -294,28 +295,36 @@ section[id], .footer#contact { scroll-margin-top:12px; }
 
   .order-guide { padding:24px 0; }
   .order-guide .container { width:calc(100% - 32px); }
-  .order-guide-inner { display:grid; gap:10px; padding:18px; }
-  .order-guide-desktop-copy { display:none; }
-  .order-guide-mobile-copy { display:inline; }
-  .order-guide-help {
+  .order-guide > .order-guide-inner { display:none; }
+  .order-guide + .cta-band { display:none; }
+  .order-guide .mobile-order-guide {
     display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:10px;
-    border:0;
-    padding:0;
+    gap:16px;
+    padding:20px;
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-radius:16px;
   }
-  .order-guide-help > span { display:none; }
-  .order-guide-help a {
+  .mobile-order-steps { display:grid; gap:12px; list-style:none; }
+  .mobile-order-steps li { display:flex; align-items:center; gap:10px; color:var(--g900); line-height:1.7; }
+  .mobile-order-steps li span {
+    display:grid;
+    place-items:center;
+    flex:0 0 30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--cream2);
+    color:var(--g900);
+    font-weight:700;
+  }
+  .mobile-order-help {
     display:flex;
     align-items:center;
-    justify-content:center;
-    min-height:44px;
-    padding:8px;
-    border:1px solid var(--g700);
-    border-radius:999px;
-    text-align:center;
-    text-decoration:none;
-    color:var(--g700);
+    justify-content:space-between;
+    gap:12px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
   }
-  .order-guide-help a:first-of-type { background:var(--wa); border-color:var(--wa); color:#fff; }
+  .mobile-order-help p { flex:1 1 0; min-width:0; color:var(--muted); line-height:1.7; }
+  .mobile-order-help .btn-wa { flex:none; min-height:44px; padding:10px 18px; }
 }
