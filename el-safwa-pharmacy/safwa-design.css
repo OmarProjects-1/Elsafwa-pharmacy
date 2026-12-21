@@ -235,3 +235,87 @@ section[id], .footer#contact { scroll-margin-top:12px; }
 .suggestion-option strong { font-size:.93rem; }
 .suggestion-option span { color:var(--muted); font-size:.8rem; }
 .suggestion-option:hover, .suggestion-option[aria-selected="true"] { background:var(--cream2); }
+
+/* The shorter order guide is shown on small screens only. */
+.order-guide-mobile-copy { display:none; }
+
+@media (max-width:768px) {
+  .hero { padding:24px 0; }
+  .hero > .container { width:calc(100% - 32px); margin-inline:auto; }
+  .hero .hero-cta { display:none; }
+  .hero .ad-carousel {
+    aspect-ratio:auto;
+    overflow:visible;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .hero .ad-slide { display:none; position:relative; inset:auto; }
+  .hero .ad-slide.on { display:block; }
+  .hero .ad-slide a { height:auto; }
+  .hero .ad-slide img {
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    border-radius:16px;
+    touch-action:pan-y;
+  }
+  .hero .ad-arrow { display:none; }
+  .hero .ad-dots {
+    position:static;
+    transform:none;
+    justify-content:center;
+    gap:2px;
+    margin-top:6px;
+  }
+  .hero .ad-dot, .hero .ad-dot.on {
+    display:grid;
+    place-items:center;
+    width:28px;
+    height:28px;
+    padding:0;
+    background:transparent;
+  }
+  .hero .ad-dot::before {
+    content:"";
+    width:9px;
+    height:9px;
+    border-radius:999px;
+    background:var(--gold-deep);
+    opacity:.45;
+  }
+  .hero .ad-dot.on::before { width:22px; background:var(--g700); opacity:1; }
+
+  .brands { padding:8px 0; background:var(--cream2); border-block:1px solid var(--line); }
+  .brands .m-track { gap:24px; padding-inline-end:24px; }
+  .brands .m-item { gap:20px; color:var(--g900); }
+  .brands .m-item::after { color:var(--g700); }
+
+  .order-guide { padding:24px 0; }
+  .order-guide .container { width:calc(100% - 32px); }
+  .order-guide-inner { display:grid; gap:10px; padding:18px; }
+  .order-guide-desktop-copy { display:none; }
+  .order-guide-mobile-copy { display:inline; }
+  .order-guide-help {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:10px;
+    border:0;
+    padding:0;
+  }
+  .order-guide-help > span { display:none; }
+  .order-guide-help a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:8px;
+    border:1px solid var(--g700);
+    border-radius:999px;
+    text-align:center;
+    text-decoration:none;
+    color:var(--g700);
+  }
+  .order-guide-help a:first-of-type { background:var(--wa); border-color:var(--wa); color:#fff; }
+}
