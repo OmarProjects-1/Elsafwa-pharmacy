@@ -352,7 +352,7 @@ section[id] { scroll-margin-top:calc(var(--actual-header-h,var(--header-h)) + 12
 }
 .p-name-link:focus-visible{outline:2px solid var(--g700);outline-offset:3px;border-radius:3px;text-decoration:underline}
 </style>
-<link rel="stylesheet" href="safwa-design.css?v=layout-3">
+<link rel="stylesheet" href="safwa-design.css?v=layout-4">
 </head>
 <body>
 
@@ -543,6 +543,7 @@ section[id] { scroll-margin-top:calc(var(--actual-header-h,var(--header-h)) + 12
 </footer>
 
 <script src="data.js"></script>
+<script src="search-suggestions.js?v=1"></script>
 <script src="cart.js"></script>
 <script>
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); });
@@ -555,8 +556,8 @@ function cardHTML(p){
   const art = p.img
     ? '<img src="'+asset(p.img)+'" alt="'+esc(p.name)+'" width="800" height="800" '+(priority?'loading="eager"':'loading="lazy"')+' decoding="async">'
     : productArt(p);
-  const hay = normAr([p.name,p.brand,SEARCH_BRANDS[p.brand]||'',CATMAP[p.cat]?CATMAP[p.cat].name:'',SEARCH_CATS[p.cat]||''].join(' '));
-  return '<article class="p-card reveal" data-pid="'+esc(p.id)+'" data-s="'+esc(hay)+'" data-price="'+p.price+'" data-name="'+esc(normAr(p.name))+'">'+
+  const hay = catalogSearchText(p);
+  return '<article class="p-card reveal" data-pid="'+esc(p.id)+'" data-s="'+esc(hay)+'" data-short="'+esc(catalogNameText(p))+'" data-price="'+p.price+'" data-name="'+esc(normAr(p.name))+'">'+
     '<div class="p-art">'+art+'<span class="p-view">عرض المنتج</span></div>'+
     '<div class="p-body">'+
       '<span class="p-brand">'+esc(p.brand)+'</span>'+
@@ -653,7 +654,7 @@ function refresh(){
     const cid = CATS[i].id;
     let n = 0;
     catCards[cid].forEach(card => {
-      const ok = !searching || tokens.every(t => card.dataset.s.includes(t));
+      const ok = !searching || catalogMatches(card.dataset.s, card.dataset.short, tokens);
       card.hidden = !ok;
       if (ok) n++;
     });
