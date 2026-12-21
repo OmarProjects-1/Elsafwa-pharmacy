@@ -115,3 +115,20 @@
 @media(max-width:760px) {
   .location-map { height:clamp(300px, 85vw, 420px); border-radius:14px; }
 }
+
+/* Keep the header cart as the single cart entry point on small screens. */
+#cartRoot button.ck-fab { display:none; }
+
+/* Leave room for the map controls and mobile menu actions. */
+@media (max-width:1320px) {
+  .float-wa { display:none; }
+}
+
+/* Fit every desktop navigation link alongside search and the cart. */
+@media (min-width:1241px) and (max-width:1600px) {
+  .nav-in { gap:8px; }
+  .nav-cats { gap:0; justify-content:center; overflow:visible; }
+  .nav-cats a { padding:8px clamp(5px, .55vw, 9px); font-size:clamp(.8rem, .98vw, .93rem); }
+  .nav-utils { gap:8px; }
+  .nav-search { flex:none; width:clamp(155px, 15vw, 225px); max-width:none; }
+}
