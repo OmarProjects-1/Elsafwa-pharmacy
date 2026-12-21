@@ -355,7 +355,7 @@ section[id] { scroll-margin-top:calc(var(--actual-header-h,var(--header-h)) + 12
   section[id] { scroll-margin-top:12px; }
 }
 </style>
-<link rel="stylesheet" href="safwa-design.css?v=layout-6">
+<link rel="stylesheet" href="safwa-design.css?v=layout-7">
 </head>
 <body>
 
@@ -587,24 +587,25 @@ document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.
    Ad carousel data — replace with your real ad images
    ============================================================ */
 const ADS = [
-  {img:'images/ads/panadol ad.webp', link:'products.html', alt:'بانادول - مسكن سريع المفعول'},
-  {img:'images/ads/sensodyne ad.webp', link:'products.html', alt:'سنسوداين - حماية من حساسية الأسنان'},
-  {img:'images/ads/centrum ad.webp', link:'products.html', alt:'سينتروم - فيتامينات يومية متكاملة'}
+  {img:'images/ads/443fcd4c-6926-45ec-a4e7-c9557d854f79.webp', link:'products.html?q=The%20Ordinary', alt:'ذا أورديناري - عناية بالبشرة'},
+  {img:'images/ads/a1db3315-105e-43ff-b44f-a86ea6dec1af.webp', link:'products.html?q=Starville', alt:'ستارفيل - عناية بالبشرة'},
+  {img:'images/ads/ad7477e5-cfbe-43d1-bdb6-345bbbc114a1.webp', link:waLink('مرحبًا، هل منتجات Limitless متاحة؟'), alt:'ليمتلس - استفسر عبر واتساب'},
+  {img:'images/ads/watermarked_img_355267670600159034.webp', link:'products.html?q=Capixy', alt:'كابيكسى - عناية بالشعر'}
 ];
 
 (function buildCarousel(){
   const wrap = document.getElementById('adCarousel');
 
-  wrap.innerHTML = ADS.map((ad,i) => {
+  wrap.innerHTML = '<div class="ad-frames">'+ADS.map((ad,i) => {
     const inner = ad.img
-      ? '<img src="'+asset(ad.img)+'" alt="'+(ad.alt||'')+'" '+(i?'loading="lazy"':'')+'>'
+      ? '<img src="'+asset(ad.img)+'" alt="'+(ad.alt||'')+'" width="1344" height="756" '+(i?'loading="lazy"':'fetchpriority="high"')+'>'
       : '';
     return '<div class="ad-slide'+(i===0?' on':'')+'" '+(i?'aria-hidden="true"':'')+'>'+
       '<a href="'+ad.link+'" '+(ad.link.startsWith('http')?'target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+(ad.alt||'إعلان')+'">'+inner+'</a></div>';
-  }).join('') +
+  }).join('') + '</div><div class="ad-controls">' +
   '<button class="ad-arrow prev" type="button" aria-label="الإعلان السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>' +
-    '<button class="ad-arrow next" type="button" aria-label="الإعلان التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>' +
-  '<div class="ad-dots">'+ADS.map((_,i)=>'<button class="ad-dot'+(i===0?' on':'')+'" type="button" aria-label="إعلان '+(i+1)+'"></button>').join('')+'</div>';
+  '<div class="ad-dots">'+ADS.map((_,i)=>'<button class="ad-dot'+(i===0?' on':'')+'" type="button" aria-label="إعلان '+(i+1)+'"></button>').join('')+'</div>' +
+  '<button class="ad-arrow next" type="button" aria-label="الإعلان التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>';
 
   const slides = [...wrap.querySelectorAll('.ad-slide')];
   const dots   = [...wrap.querySelectorAll('.ad-dot')];
@@ -617,7 +618,7 @@ const ADS = [
     slides[cur].classList.add('on'); slides[cur].removeAttribute('aria-hidden');
     dots[cur].classList.add('on');
   }
-  function play(){ clearInterval(timer); timer = setInterval(() => go(cur+1), 3000); }
+  function play(){ clearInterval(timer); timer = setInterval(() => go(cur+1), 6500); }
 
   wrap.querySelector('.next').addEventListener('click', () => { go(cur+1); play(); });
   wrap.querySelector('.prev').addEventListener('click', () => { go(cur-1); play(); });
