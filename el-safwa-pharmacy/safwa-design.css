@@ -2,6 +2,7 @@
 .home-delivery b { font-family:var(--ff-h); }
 /* Catalog and product details */
 .p-card, .rel-card { box-shadow:0 5px 16px rgba(11,47,39,.06); border-color:var(--line); }
+.p-card img[src*="Clary"], .rel-card img[src*="Clary"] { mix-blend-mode:multiply; }
 .p-card:hover, .rel-card:hover { box-shadow:0 10px 24px rgba(11,47,39,.11); }
 .p-body, .rel-body { gap:4px; }
 .p-name { margin:3px 0 8px; }
